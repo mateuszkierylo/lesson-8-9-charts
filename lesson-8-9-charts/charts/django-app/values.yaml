@@ -1,0 +1,27 @@
+# Default replica count for the Django application
+replicaCount: 2
+
+image:
+  # This matches the ECR repository name defined in your Terraform module
+  repository: "mateusz-django-app"
+  tag: "latest"
+  pullPolicy: Always
+
+service:
+  name: django-service
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+# Application environment variables
+env:
+  DJANGO_DEBUG: "true"
+  LOG_LEVEL: "info"
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
